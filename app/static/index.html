@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Record symptoms and review your symptom history."
+    />
+    <title>HealthTrack | Symptom tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/dashboard.js" defer></script>
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard">
+      <aside class="sidebar" id="tracker-sidebar" aria-label="Tracker navigation">
+        <div class="sidebar-header">
+          <a class="brand" href="/" aria-label="HealthTrack home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" focusable="false">
+                <path d="M14 5h4v9h9v4h-9v9h-4v-9H5v-4h9z" />
+              </svg>
+            </span>
+            <span class="brand-name">healthtrack</span>
+          </a>
+          <button
+            class="icon-button sidebar-toggle"
+            id="sidebar-toggle"
+            type="button"
+            aria-label="Collapse sidebar"
+            aria-expanded="true"
+            aria-controls="tracker-sidebar"
+            title="Collapse sidebar"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m14 18-6-6 6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <p class="sidebar-label">MY TRACKER</p>
+        <a
+          class="sidebar-link is-active"
+          id="symptom-nav"
+          href="#symptom-panel"
+          data-view="symptom"
+          title="Log a symptom"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 5v14m-7-7h14" />
+          </svg>
+          <span>Log a symptom</span>
+        </a>
+        <a
+          class="sidebar-link"
+          id="history-nav"
+          href="#history-panel"
+          data-view="history"
+          title="Symptom history"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 5.5h16v14H4zM8 3v5m8-5v5M4 10h16" />
+            <path d="M8 14h3m2 0h3m-8 3h3" />
+          </svg>
+          <span>Symptom history</span>
+        </a>
+
+        <div class="sidebar-footer">
+          <span class="sidebar-footer-mark" aria-hidden="true">H</span>
+          <span>Symptom tracker</span>
+        </div>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="dashboard-header">
+          <div>
+            <p class="eyebrow">PATIENT SYMPTOM TRACKER</p>
+            <h1>My symptom tracker</h1>
+          </div>
+          <span class="header-date" id="today-date"></span>
+        </header>
+
+        <p class="page-message" id="page-message" role="status" aria-live="polite"></p>
+
+        <div class="content-grid dashboard-content">
+          <section class="panel entry-panel" id="symptom-panel" aria-labelledby="entry-heading">
+            <div class="panel-heading">
+              <span class="section-number">01</span>
+              <div>
+                <p class="eyebrow">NEW ENTRY</p>
+                <h2 id="entry-heading">How are you feeling?</h2>
+              </div>
+            </div>
+            <p class="panel-description">Add a symptom, its severity, and when it occurred.</p>
+
+            <form id="symptom-form" class="symptom-form">
+              <div class="field">
+                <label for="symptom-description">Symptom</label>
+                <textarea
+                  id="symptom-description"
+                  name="symptom_description"
+                  rows="3"
+                  maxlength="500"
+                  placeholder="Describe what you’re experiencing"
+                  required
+                ></textarea>
+                <span class="field-hint">A short description is enough.</span>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="severity">Severity</label>
+                  <select id="severity" name="severity" required>
+                    <option value="1">1 — Very mild</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5" selected>5 — Moderate</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10 — Very severe</option>
+                  </select>
+                  <span class="field-hint">Rate from 1 to 10.</span>
+                </div>
+                <div class="field">
+                  <label for="timestamp">Date and time</label>
+                  <input id="timestamp" name="timestamp" type="datetime-local" required />
+                  <span class="field-hint">When did it occur?</span>
+                </div>
+              </div>
+
+                  <button
+                    class="button button-primary save-button"
+                    type="submit"
+                    id="save-button"
+                  >
+                    <span>Save symptom</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </button>
+              <p class="form-message" id="submission-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel history-panel" id="history-panel" aria-labelledby="history-heading" hidden>
+            <div class="history-heading">
+              <div class="panel-heading">
+                <span class="section-number">02</span>
+                <div>
+                  <p class="eyebrow">YOUR RECORD</p>
+                  <h2 id="history-heading">Symptom history</h2>
+                </div>
+              </div>
+              <span class="entry-count" id="entry-count">— entries</span>
+            </div>
+            <p class="panel-description">Entries are listed from oldest to newest.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">DATE</th>
+                    <th scope="col">SYMPTOM</th>
+                    <th scope="col">SEVERITY</th>
+                  </tr>
+                </thead>
+                <tbody id="history-rows"></tbody>
+              </table>
+            </div>
+            <p class="history-message" id="history-message" role="status" aria-live="polite"></p>
+            <section class="trend-card" id="trend-card" aria-labelledby="trend-heading" hidden>
+              <div class="trend-heading">
+                <div>
+                  <p class="eyebrow">LAST 30 DAYS</p>
+                  <h3 id="trend-heading">Average severity</h3>
+                </div>
+                <span class="trend-key"><span aria-hidden="true"></span>Daily average</span>
+              </div>
+              <svg
+                id="severity-chart"
+                class="severity-chart"
+                viewBox="0 0 560 200"
+                role="img"
+                aria-label="Average daily symptom severity over the last 30 days"
+              ></svg>
+            </section>
+          </section>
+        </div>
+
+        <footer class="page-footer">
+          <span>HealthTrack</span>
+          <span>Symptom history for your care conversations</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
