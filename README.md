@@ -94,10 +94,15 @@ timestamps for one patient, validation failures, and ascending timestamp order.
 
 ## AI usage
 
-GitHub Copilot in VS Code assisted with the initial project structure, symptom
-validation and API implementation, frontend markup/styles/interactions, and
-tests/documentation. The code was reviewed and adjusted for clear validation,
-timestamp ordering, explicit API errors, safe text rendering, and responsive
-layout. The test suite was run and JavaScript syntax checked. The single-patient
-symptom entry/history flow was browser-checked with mock API responses. A live
-MongoDB workflow still needs to be verified after configuring a MongoDB URL.
+AI tools used: **GitHub Copilot** and **Claude**.
+
+They assisted with the project structure, FastAPI/Pydantic validation and
+routes, MongoDB configuration, frontend HTML/CSS/JavaScript, tests, and
+documentation. I reviewed and revised the generated work, including the
+single-patient workflow, timestamp sorting and chart behavior, API and frontend
+error handling, safe rendering of symptom text, and responsive UI.
+
+I verified the project by running the automated test suite (28 tests passed),
+checking the JavaScript syntax, and browser-testing the form, history, chart,
+and sidebar behavior with mock API responses. A live MongoDB workflow still
+needs to be verified with a configured MongoDB server.
