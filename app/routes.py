@@ -1,4 +1,3 @@
-"""HTTP routes for the configured patient and symptom logs."""
 
 from typing import Annotated
 

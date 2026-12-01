@@ -1,4 +1,3 @@
-"""Create and configure the HealthTrack FastAPI application."""
 
 from contextlib import asynccontextmanager
 from collections.abc import AsyncIterator

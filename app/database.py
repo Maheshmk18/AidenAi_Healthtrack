@@ -1,4 +1,3 @@
-"""MongoDB connection helpers for symptom log storage."""
 
 import os
 from pathlib import Path

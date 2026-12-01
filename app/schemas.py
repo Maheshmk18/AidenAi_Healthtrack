@@ -1,4 +1,3 @@
-"""Pydantic models for symptom log data."""
 
 from datetime import datetime, timezone
 
